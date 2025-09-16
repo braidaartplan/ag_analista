@@ -71,7 +71,7 @@ def get_agent_assistente(
     
     model = OpenAIChat(id=model_name)
     
-    description = open('prompts/analista.md').read()        
+    description = open('prompts/monitor.md').read()        
     instructions = (
         "Sempre que precisar consultar dados, utilize a VIEW Metricas, que contém as seguintes colunas:\n"
         "- Cliente: Nome do cliente responsável pela campanha. Exemplos incluem: Eletrobras, BNDES, CNI, SEBRAE e SEBRAE RJ.\n"
