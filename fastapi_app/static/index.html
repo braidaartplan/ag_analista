@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 AG Analista - Monitoramento de Campanhas</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔐 Acesso ao Sistema</h2>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <button class="tab-button active" data-tab="login">Login</button>
+                    <button class="tab-button" data-tab="register">Cadastro</button>
+                </div>
+
+                <!-- Login Tab -->
+                <div id="login-tab" class="tab-content active">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email:</label>
+                            <input type="email" id="login-email" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Senha:</label>
+                            <input type="password" id="login-password" placeholder="Deixe em branco se não tiver senha">
+                            <small>Deixe em branco se não tiver senha cadastrada</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Entrar
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Register Tab -->
+                <div id="register-tab" class="tab-content">
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-email">Email:</label>
+                            <input type="email" id="register-email" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-name">Nome:</label>
+                            <input type="text" id="register-name" placeholder="Seu Nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Senha:</label>
+                            <input type="password" id="register-password" placeholder="Deixe em branco para acesso sem senha">
+                            <small>Deixe em branco para acesso sem senha</small>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">
+                            <i class="fas fa-user-plus"></i> Criar Conta
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- User Info -->
+            <div class="user-info">
+                <div class="user-details">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="user-name">Usuário</span>
+                </div>
+                <button id="logout-btn" class="btn-icon" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+
+            <!-- Chat Sessions -->
+            <div class="chat-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-comments"></i> Conversas</h3>
+                    <button id="new-chat-btn" class="btn btn-small">
+                        <i class="fas fa-plus"></i> Nova Conversa
+                    </button>
+                </div>
+                <div id="chat-sessions" class="chat-sessions">
+                    <!-- Sessions will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Filters & Settings -->
+            <div class="filters-section">
+                <h3><i class="fas fa-cog"></i> Filtros & Configurações</h3>
+                
+                <!-- Model Selection -->
+                <div class="form-group">
+                    <label for="model-select">Modelo OpenAI:</label>
+                    <select id="model-select">
+                        <option value="gpt-5-nano">gpt-5-nano</option>
+                        <option value="gpt-5-mini">gpt-5-mini</option>
+                        <option value="gpt-5">gpt-5</option>
+                        <option value="gpt-4o">gpt-4o</option>
+                        <option value="gpt-4.1">gpt-4.1</option>
+                    </select>
+                </div>
+
+                <!-- Date Filters -->
+                <div class="form-group">
+                    <label for="start-date">Data inicial:</label>
+                    <input type="date" id="start-date">
+                </div>
+                <div class="form-group">
+                    <label for="end-date">Data final:</label>
+                    <input type="date" id="end-date">
+                </div>
+
+                <!-- Client Filter -->
+                <div class="form-group">
+                    <label for="client-select">Cliente:</label>
+                    <select id="client-select">
+                        <option value="ELETROBRÁS">ELETROBRÁS</option>
+                        <option value="BNDES">BNDES</option>
+                        <option value="CNI">CNI</option>
+                        <option value="SEBRAE">SEBRAE</option>
+                        <option value="SEBRAE RJ">SEBRAE RJ</option>
+                    </select>
+                </div>
+
+                <!-- Clear Chat Button -->
+                <button id="clear-chat-btn" class="btn btn-danger btn-small">
+                    <i class="fas fa-trash"></i> Limpar conversa atual
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="main-header">
+                <h1>🤖 Olá <span id="header-user-name">Usuário</span>, sou seu analista de campanhas</h1>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Messages will be loaded here -->
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chat-input" placeholder="Pergunte algo sobre a performance das campanhas…" disabled>
+                        <button id="send-btn" class="btn-send" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
