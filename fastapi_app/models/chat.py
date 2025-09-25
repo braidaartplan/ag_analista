@@ -10,7 +10,7 @@ class ChatFilters(BaseModel):
 class ChatRequest(BaseModel):
     message: str
     session_id: str
-    model_name: Optional[str] = "gpt-5-nano"
+    model_name: Optional[str] = "gpt-4o"
     filters: Optional[ChatFilters] = None
     uploaded_context: Optional[str] = None
 

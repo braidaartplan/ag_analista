@@ -41,6 +41,7 @@ body{background:var(--bg)!important;color:var(--text)!important}
 /* header/time dentro da bolha */
 .message-header{border:none!important;color:var(--muted)}
 .message-time{color:var(--muted)}
+.message-time-external{color:var(--muted)!important}
 .message-text{background:transparent!important;box-shadow:none!important;padding:10px 12px!important}
 
 /* barra de input fixa e central */

@@ -217,6 +217,16 @@ function showApp() {
     // Load initial data
     loadChatSessions();
     
+    // Add initial welcome message if no sessions exist
+    setTimeout(() => {
+        if (elements.chatMessages.children.length === 0) {
+            addMessageToChat(
+                'Olá! Eu sou seu assistente virtual. Como posso ajudá-lo hoje?', 
+                'assistant'
+            );
+        }
+    }, 500);
+    
     showLoading(false);
 }
 
@@ -334,7 +344,7 @@ function addMessageToChat(content, role, timestamp = new Date()) {
     const avatar = role === 'user' ? 'fas fa-user' : '';
     const avatarContent = role === 'user' 
         ? `<img src="/static/user_avatar.svg" alt="User Avatar" style="width: 100%; height: 100%; object-fit: cover;">` 
-        : `<img src="/static/agente_avatar.svg" alt="Bot Avatar" style="width: 100%; height: 100%; object-fit: cover;">`;
+        : `<img src="/static/bot-avatar.jpg" alt="Bot Avatar" style="width: 100%; height: 100%; object-fit: cover;">`;
     const author = role === 'user' ? currentUser.name : 'Assistente';
     const time = timestamp.toLocaleTimeString('pt-BR', { 
         hour: '2-digit', 
@@ -348,10 +358,10 @@ function addMessageToChat(content, role, timestamp = new Date()) {
         <div class="message-content">
             <div class="message-header">
                 <span class="message-author">${author}</span>
-                <span class="message-time">${time}</span>
             </div>
             <div class="message-text">${content}</div>
         </div>
+        <div class="message-time-external">${time}</div>
     `;
     
     elements.chatMessages.appendChild(messageDiv);
@@ -425,7 +435,7 @@ async function createNewChat() {
     
     // Add welcome message
     addMessageToChat(
-        'Olá! Sou seu analista de campanhas. Como posso ajudá-lo hoje?', 
+        'Olá! Eu sou seu assistente virtual. Como posso ajudá-lo hoje?', 
         'assistant'
     );
     
@@ -532,7 +542,7 @@ function addLoadingMessage() {
         </div>
         <div class="message-content">
             <div class="loading-message">
-                <span>Analisando... pegue um café...</span>
+                <span>Analisando...</span>
                 <div class="loading-dots">
                     <span></span>
                     <span></span>

@@ -72,7 +72,8 @@ class AgentService:
     def _get_agent_instructions(self) -> str:
         """Retorna as instruções específicas para o agente."""
         return (
-            "Sempre que precisar consultar dados, utilize a VIEW Metricas, que contém as seguintes colunas:\n"
+            "Sempre que precisar consultar dados, utilize a tabela: *Metricas*!\n"
+            "Esta tabela contém as seguintes colunas (NÃO use acentos ou \"~\" no nome das colunas):\n"
             "- Cliente: Nome do cliente responsável pela campanha. Exemplos incluem: Eletrobras, BNDES, CNI, SEBRAE e SEBRAE RJ.\n"
             "- Campanha: Nome da campanha. Nem todas as campanhas estão ativas atualmente.\n"
             "- Veiculo: Plataforma em que os anúncios foram veiculados, como: Instagram, Facebook, TikTok, Pinterest, LinkedIn, Google Discovery, YouTube, entre outras.\n"
@@ -105,7 +106,7 @@ class AgentService:
         self,
         user_id: Optional[str] = None,
         session_id: Optional[str] = None,
-        model_name: str = "gpt-5-nano",
+        model_name: str = "gpt-5-nano-2025-08-07",
         debug_mode: bool = False,
     ) -> Agent:
         """
@@ -171,7 +172,7 @@ class AgentService:
         message: str,
         user_id: Optional[str] = None,
         session_id: Optional[str] = None,
-        model_name: str = "gpt-5-nano",
+        model_name: str = "gpt-4o",
     ) -> str:
         """
         Executa o agente com uma mensagem e retorna a resposta.

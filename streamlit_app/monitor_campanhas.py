@@ -64,7 +64,7 @@ memory = Memory(db=memory_db)
 def get_agent_assistente(
         user_id: Optional[str] = None,
         session_id: Optional[str] = None,
-        model_name: str = "gpt-5-nano",
+        model_name: str = "gpt-4o",
         debug_mode: bool = True,
 ) -> Agent:
     """Retorna o agente configurado para análise de campanhas."""

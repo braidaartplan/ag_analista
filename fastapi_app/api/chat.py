@@ -12,7 +12,7 @@ router = APIRouter()
 class MessageRequest(BaseModel):
     content: str
     session_id: Optional[str] = None
-    model_name: Optional[str] = "gpt-5-nano"
+    model_name: Optional[str] = "gpt-4o" 
 
 class MessageResponse(BaseModel):
     id: str
