@@ -65,3 +65,7 @@ temp/
 # Backup files
 *.backup
 *.bak
+
+# Frontend artifacts
+frontend/node_modules/
+frontend/dist/
